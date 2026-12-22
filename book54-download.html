@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>Book 54 PDF · The PERFECT MATH™ Series</title><style>body{margin:0;background:#f8f6f0;color:#182438;font:16px/1.6 Georgia,serif}main{box-sizing:border-box;max-width:850px;margin:5vh auto;padding:32px;background:#fff;border:1px solid #d0bc8d;border-radius:6px}h1{font-size:clamp(25px,4vw,40px);line-height:1.2;color:#14253e}h2{font-size:22px}a{color:#183c73}button,#save{font:bold 16px system-ui,sans-serif;background:#172b46;color:#fff;padding:13px 21px;border:1px solid #172b46;border-radius:4px;text-decoration:none;cursor:pointer}button:disabled{opacity:.6;cursor:wait}progress{width:100%;accent-color:#9d7c35}code{overflow-wrap:anywhere;font-size:12px}#save[hidden],progress[hidden],button[hidden]{display:none}small{color:#555}header{letter-spacing:.08em;color:#856520;font-size:13px}nav{margin-top:25px}</style></head><body><main><header>U.F.S. PUBLISHING · THE PERFECT MATH™ SERIES</header><h1>PERFECT MATH™: The Axiologic Recursive Interdomain Condurache–HEXAD–Keplerian Orbital Synthesis of Matter, Energy, Gravity, Information and Resource Admissibility Through the Empire Wave and Exciternion</h1><h2 id="edition"></h2><p>Jered McClain · Erydir Ceisiwr · Jonathan McDaniel</p><p id="details"></p><p>Author preprint, submitted to the Journal of Advances in Mathematics, submission 9965, 19 December 2026; ISSN 2347-1921.</p><p>The original PDF is delivered in verified sections. No pages, vector content, or embedded files are removed.</p><button id="prepare">Download complete PDF</button><progress id="progress" max="1" value="0" hidden></progress><p id="status" role="status" aria-live="polite"></p><a id="save" hidden>Save verified PDF again</a><p><small>Original PDF SHA-256</small><br><code id="hash"></code></p><noscript>JavaScript is required to assemble and verify the original PDF. Please enable JavaScript and reload.</noscript><nav><a href="./#corpus-book-54">Return to the book catalog</a> · <a href="?edition=book">Book edition</a> · <a href="?edition=paper">Research manuscript</a></nav></main><script>const editions={"book":{"label":"Book 54 · First Wave collector edition","filename":"PERFECT_MATH_Book_54_First_Wave_Collectors_Edition.pdf","pages":108,"bytes":49270598,"sha256":"35e08fa37a902715ebd868b4e7c8ed6df671c554241733e09c22b626f9c1508c","parts":[{"name":"book-00.bin","bytes":8388608},{"name":"book-01.bin","bytes":8388608},{"name":"book-02.bin","bytes":8388608},{"name":"book-03.bin","bytes":8388608},{"name":"book-04.bin","bytes":8388608},{"name":"book-05.bin","bytes":7327558}]},"paper":{"label":"Book 54 · Original research manuscript","filename":"PERFECT_MATH_Condurache_HEXAD_Keplerian_Orbital_Synthesis_JAM_9965.pdf","pages":106,"bytes":31056939,"sha256":"dfae11313257bbda83f11d835ad520758753d5901adf83c79d853347c5990d1c","parts":[{"name":"paper-00.bin","bytes":8388608},{"name":"paper-01.bin","bytes":8388608},{"name":"paper-02.bin","bytes":8388608},{"name":"paper-03.bin","bytes":5891115}]}};
+const key=new URLSearchParams(location.search).get("edition")==="paper"?"paper":"book";
+const edition=editions[key];
+const button=document.getElementById("prepare");
+const status=document.getElementById("status");
+const progress=document.getElementById("progress");
+const save=document.getElementById("save");
+document.getElementById("edition").textContent=edition.label;
+document.getElementById("details").textContent=edition.pages+" pages · "+(edition.bytes/1000000).toFixed(1)+" MB · Free PDF";
+document.getElementById("hash").textContent=edition.sha256;
+async function assemble(edition,fetchPart,report,digest){
+ const full=new Uint8Array(edition.bytes);
+ let offset=0;
+ for(const part of edition.parts){
+  const bytes=await fetchPart(part.name);
+  if(bytes.byteLength!==part.bytes||offset+bytes.byteLength>full.length)throw Error("File section is incomplete: "+part.name);
+  full.set(new Uint8Array(bytes),offset);
+  offset+=bytes.byteLength;
+  report(offset,full.length);
+ }
+ if(offset!==full.length)throw Error("Incomplete PDF");
+ const sum=Array.from(new Uint8Array(await digest(full))).map(n=>n.toString(16).padStart(2,"0")).join("");
+ if(sum!==edition.sha256)throw Error("PDF integrity check failed. Please retry.");
+ return full;
+}
+let objectUrl;
+button.addEventListener("click",async()=>{
+ button.disabled=true;
+ save.hidden=true;
+ progress.hidden=false;
+ status.textContent="Preparing the original PDF…";
+ try{
+  if(!globalThis.crypto?.subtle)throw Error("Open this page over HTTPS to verify the PDF.");
+  const full=await assemble(edition,async name=>{
+   const response=await fetch("pdf/corpus/book54-data/"+name);
+   if(!response.ok)throw Error("Download unavailable: "+response.status);
+   return response.arrayBuffer();
+  },(done,total)=>{progress.value=done/total;status.textContent="Downloaded "+Math.round(done/total*100)+"%";},bytes=>crypto.subtle.digest("SHA-256",bytes));
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(new Blob([full],{type:"application/pdf"}));
+  save.href=objectUrl;save.download=edition.filename;save.hidden=false;
+  status.textContent="Verified. All pages and embedded files match the original PDF.";
+  save.click();
+  button.hidden=true;
+ }catch(err){status.textContent=err.message+" Try again.";button.disabled=false;}
+});</script></body></html>
